@@ -399,3 +399,23 @@ func TestTheSummarizerNeverUsesAProxy(t *testing.T) {
 type roundTripperFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripperFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestAFailedMarkSaveAfterNoModelIsNotReportedAsNoModel(t *testing.T) {
+	f := &fakeFolder{validity: 7}
+	var r *Run
+	blocker := filepath.Join(t.TempDir(), "blocker")
+	if err := os.WriteFile(blocker, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// the model is down, and by then the state can no longer be saved
+	r = newRun(t, f, func(context.Context, Input) (string, string, error) {
+		r.StatePath = filepath.Join(blocker, "state.json")
+		return "", "", ErrNoModel
+	})
+	_, _ = r.Do(context.Background())
+	f.msgs = []mail.Fetched{fetched(1, "A", "x")}
+	_, err := r.Do(context.Background())
+	if err == nil || errors.Is(err, ErrNoModel) {
+		t.Errorf("got %v, want an error that is not ErrNoModel", err)
+	}
+}

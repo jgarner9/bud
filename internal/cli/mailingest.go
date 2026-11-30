@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -106,6 +107,12 @@ func runMailIngest(g *Globals, args []string, f mailIngestFlags) error {
 	defer cancel()
 	res, err := doMailIngest(ctx, run)
 	fmt.Fprintf(mailIngestOut(g), "mail-ingest: %s\n", describe(res))
+	// the Qwen box is often asleep: that is not a failure of the unit. The
+	// mark stays where it was and the next run catches up (D154)
+	if errors.Is(err, mailingest.ErrNoModel) {
+		fmt.Fprintf(mailIngestOut(g), "mail-ingest: no local model is up, so new mail waits for the next run (%v)\n", err)
+		return nil
+	}
 	return err
 }
 

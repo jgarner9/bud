@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -46,6 +47,17 @@ func TestMailIngestChecksItsInputsAndUsesOnlyLocalModels(t *testing.T) {
 		t.Fatalf("run %+v", got)
 	}
 	if want := "2 summarized, 0 failed, 0 already stored; began INBOX at its newest message"; !strings.Contains(out.String(), want) {
+		t.Errorf("output %q", out.String())
+	}
+	// a model that is down ends the run without failing the unit
+	doMailIngest = func(context.Context, *mailingest.Run) (mailingest.Result, error) {
+		return mailingest.Result{}, fmt.Errorf("%w (tried qwen-35b)", mailingest.ErrNoModel)
+	}
+	out.Reset()
+	if err := runMailIngest(&Globals{stdout: &out}, nil, f); err != nil {
+		t.Errorf("an unreachable model failed the run: %v", err)
+	}
+	if !strings.Contains(out.String(), "waits for the next run") {
 		t.Errorf("output %q", out.String())
 	}
 	for name, bad := range map[string]mailIngestFlags{

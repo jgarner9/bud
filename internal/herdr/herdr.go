@@ -79,10 +79,18 @@ var coreNames = []string{"hc", "herdr-core"}
 // Check looks for herdr-core and, with wantApp, the Herdr app
 func Check(wantApp bool) Status {
 	var st Status
+	// an unrelated program may own the name hc, so a candidate that reports no
+	// version doesn't end the search; it is kept only if no other turns up
 	for _, name := range coreNames {
-		if bin, err := lookPath(name); err == nil {
-			st.CoreBin = bin
-			st.CoreVersion = parseVersion(versionOf(bin))
+		bin, err := lookPath(name)
+		if err != nil {
+			continue
+		}
+		version := parseVersion(versionOf(bin))
+		if st.CoreBin == "" || (st.CoreVersion == "" && version != "") {
+			st.CoreBin, st.CoreVersion = bin, version
+		}
+		if version != "" {
 			break
 		}
 	}

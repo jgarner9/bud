@@ -54,6 +54,14 @@ func TestHerdrCoreNameIsFoundWhenHcIsTaken(t *testing.T) {
 	}
 }
 
+func TestAnUnrelatedHcDoesntHideHerdrCore(t *testing.T) {
+	fake(t, map[string]string{"hc": "not herdr", "herdr-core": "hc 0.1.22"})
+	st := Check(false)
+	if st.CoreBin != "/bin/herdr-core" || st.CoreVersion != "0.1.22" || len(st.Problems) != 0 {
+		t.Fatalf("got %+v", st)
+	}
+}
+
 func TestAnHcThatReportsNoVersionIsOnlyAWarning(t *testing.T) {
 	fake(t, map[string]string{"hc": "no version here"})
 	st := Check(false)

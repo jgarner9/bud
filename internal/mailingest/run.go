@@ -132,7 +132,9 @@ func (r *Run) Do(ctx context.Context) (Result, error) {
 					delete(state.Folders, folder)
 				}
 				if serr := state.Save(r.StatePath); serr != nil {
-					return res, errors.Join(err, serr)
+					// not errors.Join: a caller that treats ErrNoModel as "wait for the next
+					// run" must not see it here, since the mark was not saved
+					return res, fmt.Errorf("%v; and saving the mark failed: %w", err, serr)
 				}
 				return res, err
 			}

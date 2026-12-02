@@ -100,7 +100,7 @@ Waiting on Jason, with the rollouts: JGA-412 (a measurement inside a `bud agent`
 
 | Issue | What | PR | Decisions |
 | --- | --- | --- | --- |
-| JGA-345 | Lemonade on the Qwen box behind the router: installed and measured on the box on 2026-12-01 (same arguments as `llama-qwen.service`, about 5% slower, same VRAM; streaming, tools and `/v1/completions` work), left stopped. `server/lemonade/` holds the settings and the cutover steps. Still to do: the 1Password item `Bud Lemonade`, the overlay registry change, retiring `llama-qwen.service` (revisit item 38), then FIM (JGA-352) and wake and idle (JGA-347) | this PR | D154 |
+| JGA-345 | Lemonade on the Qwen box behind the router: installed and measured on the box on 2026-12-01 (same arguments as `llama-qwen.service`, about 5% slower, same VRAM; streaming, tools and `/v1/completions` work), left stopped. `server/lemonade/` holds the settings and the cutover steps. Still to do: the 1Password item `Bud Lemonade`, the overlay registry change, retiring `llama-qwen.service` (revisit item 38), then FIM (JGA-352) and wake and idle (JGA-347) | #170 | D155 |
 
 ## The home server
 
@@ -129,7 +129,7 @@ None of the 2026-11-22 builds are rolled out there yet. **Jason hasn't done revi
 | JGA-317 | Backlog | Isolate untrusted mail ingestion | The summarizer shape (item 12); the `--record` output is in (2026-11-27: no `MOVE`, `UIDPLUS`, trash is Deleted Messages); the live send and trash check passed (a send leaves a copy in Sent Messages); only the trash's retention is open, a look after 2026-12-04 |
 | JGA-318 | Backlog | A compact personal digest | After JGA-317 |
 | JGA-347 | Backlog | Queue private work and wake the Qwen box | Wake-on-LAN isn't enabled on the Qwen box |
-| JGA-345 | In Progress | Lemonade behind the router (D98, D154) | The cutover, revisit item 38 |
+| JGA-345 | In Progress | Lemonade behind the router (D98, D155) | The cutover, revisit item 38 |
 | JGA-352 | Backlog | Local-first autocomplete (Qwen FIM, MiMo fallback, never on P0) | The Qwen box |
 | JGA-295 | Backlog | Measure token use, evaluate Headroom | |
 | JGA-291 | Backlog | Verify Hermes, OpenCode and provider contracts | |

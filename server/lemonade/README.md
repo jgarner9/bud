@@ -1,6 +1,6 @@
 # server/lemonade/
 
-Lemonade on the Qwen box (JGA-345, Suite D154): the local-model server that sits behind the router (Suite D98). It runs the box's `llama-server` for you, so a model is loaded, unloaded and listed through one API. The router reaches it as the registry's `qwen` provider; nothing talks to it in front of the router.
+Lemonade on the Qwen box (JGA-345, Suite D155): the local-model server that sits behind the router (Suite D98). It runs the box's `llama-server` for you, so a model is loaded, unloaded and listed through one API. The router reaches it as the registry's `qwen` provider; nothing talks to it in front of the router.
 
 Lemonade starts and manages `llama-server` processes on the machine it runs on, and I found nothing in its docs that proxies to a model on another machine. So it runs on the Qwen box, next to the GPU, not on the home server.
 

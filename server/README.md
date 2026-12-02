@@ -12,7 +12,7 @@ Home-server setup and service units for Hermes, the planning OpenCode, the Bud M
 | `memory-review/` | The memory reviewer's unit: asks Jason on Signal about each staged memory record, a yes approves and a no deletes (Suite D113) |
 | `planning-opencode/` | The planning OpenCode's system unit, running `opencode serve` as its own user `bud-planning` for the IDE's planning chats (Suite D49, D109) |
 | `mcp-ops/` | The Bud ops MCP server's unit (Suite D83) |
-| `lemonade/` | Lemonade on the Qwen box, behind the router: runs and lists the local Qwen model (Suite D98, D154, JGA-345) |
+| `lemonade/` | Lemonade on the Qwen box, behind the router: runs and lists the local Qwen model (Suite D98, D155, JGA-345) |
 | `embed/` | The embedding server's unit: llama.cpp with Qwen3-Embedding-0.6B on the CPU, for working memory (Suite D52, JGA-294) |
 | `hermes/` | How Hermes, the manager, is set up; bud renders its config and Hermes installs its own unit (Suite D48). `hermes/plugins/bud-signal/` is the Hermes plugin that lets Signal reactions answer approvals (D30) |
 | `curator/` | The KB curator's nightly timer: promotes approved working memory into bud-kb, queues contradictions, flags and archives stale sections (Suite D123, D124) |

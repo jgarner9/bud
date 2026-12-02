@@ -1,6 +1,6 @@
 # Secrets for sessions through `bud secrets run`: design
 
-> Status: Tasks 2, 3, 4, 6, 7 and 8 are built (JGA-413 to JGA-415, JGA-417 to JGA-419, one PR). Not done: Task 1's measurement (JGA-412), the Mac Keychain step and its measurements (JGA-416), and the two rollouts (JGA-420, JGA-421).
+> Status: Tasks 2, 3, 4, 6, 7 and 8 are built (JGA-413 to JGA-415, JGA-417 to JGA-419, one PR). Task 1 is measured on the Mac (2026-12-02) and not yet on the home server. Not done: the Mac's doctor-with-1Password-closed result (JGA-416), the home server's measurement and rollout (JGA-412, JGA-420), and the Mac rollout's no-prompt confirmation (JGA-421).
 > Date: 2026-11-27
 
 ## 0. The one-paragraph version
@@ -37,7 +37,7 @@ The decisions are D142 to D148 in [decisions.md](../decisions.md); this file doe
 
 | Task | Issue | State |
 | --- | --- | --- |
-| 1. Measure what a session sees today | JGA-412 | Pending: needs a run inside a `bud agent` session on each device (section 4) |
+| 1. Measure what a session sees today | JGA-412 | Mac measured 2026-12-02; home server pending (section 4) |
 | 2. `internal/optoken` and `internal/envfile` | JGA-413 | Built |
 | 3. `bud agent` signs `op run` in with the looked-up token | JGA-414 | Built |
 | 4. `bud doctor` checks the service account and its vault scope | JGA-415 | Built |
@@ -62,10 +62,14 @@ test -r ~/.config/bud-server/op-service-account.env && echo token-file-readable
 
 | Device | Secret variable names visible | `op` on PATH | Token file readable |
 | --- | --- | --- | --- |
-| Mac | not measured | not measured | not measured |
+| Mac (2026-12-02) | `GITHUB_PERSONAL_ACCESS_TOKEN`, `OPENCODE_GO_API_KEY`. No `OP_SERVICE_ACCOUNT_TOKEN`. | yes, `/opt/homebrew/bin/op` | not applicable: the Mac keeps the token in the Keychain and has no token file, and a session command naming one is denied by rule |
 | Home server | not measured | not measured | not measured |
+
+**What the Mac result says.** The hypothesis holds: launch-time secrets are in the session's environment as variables, so a session already sees their values with `printenv`. The service account token is not there, so the wrapper's job (keeping the token out of the session) works. Scoping the tool secrets out of the launch environment into per-command `bud secrets run` calls is therefore a real follow-up, not just tidiness (see "Not planned" above).
+
+The Mac's other checks, run in the same session: `bud secrets run --secret GITHUB_PERSONAL_ACCESS_TOKEN=GH_TOKEN -- gh api user --jq .login` printed `jgarner9`; the same with `printenv` was refused by bud (exit 1, names the allowed commands); `op read` was denied by the session rules before it ran; and `audit.jsonl` holds three `secret_run` lines (allowed run, exit 0, refused) with names and exit code only, no values.
 
 ## 5. Open measurements (Task 5)
 
 1. Whether `bud doctor` goes green on the Mac with the 1Password app closed.
-2. Whether adding `-T <bud path>` to the Keychain item makes another process's `security find-generic-password -w` prompt, and whether `bud update` replacing the binary re-prompts. Bud's own signature isn't Apple's, so this can't be predicted. The answer is recorded as D149 and decides whether the ACL is worth keeping.
+2. Whether adding `-T <bud path>` to the Keychain item makes another process's `security find-generic-password -w` prompt, and whether `bud update` replacing the binary re-prompts. Not measured: Jason skipped it (2026-12-02), and D149 records why it isn't needed.

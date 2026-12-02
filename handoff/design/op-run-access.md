@@ -1,6 +1,6 @@
 # Secrets for sessions through `bud secrets run`: design
 
-> Status: Tasks 2, 3, 4, 6, 7 and 8 are built (JGA-413 to JGA-415, JGA-417 to JGA-419, one PR). Task 1 is measured on the Mac (2026-12-02) and not yet on the home server. Not done: the Mac's doctor-with-1Password-closed result (JGA-416), the home server's measurement and rollout (JGA-412, JGA-420), and the Mac rollout's no-prompt confirmation (JGA-421).
+> Status: Tasks 2, 3, 4, 6, 7 and 8 are built (JGA-413 to JGA-415, JGA-417 to JGA-419, one PR). The Mac is rolled out and measured (2026-12-02, JGA-412 for the Mac, JGA-416, JGA-421). Not done: the home server's measurement and rollout (JGA-412, JGA-420).
 > Date: 2026-11-27
 
 ## 0. The one-paragraph version
@@ -41,12 +41,12 @@ The decisions are D142 to D148 in [decisions.md](../decisions.md); this file doe
 | 2. `internal/optoken` and `internal/envfile` | JGA-413 | Built |
 | 3. `bud agent` signs `op run` in with the looked-up token | JGA-414 | Built |
 | 4. `bud doctor` checks the service account and its vault scope | JGA-415 | Built |
-| 5. Token into the Mac Keychain, measure the ACL | JGA-416 | Jason's step |
+| 5. Token into the Mac Keychain, measure the ACL | JGA-416 | Done 2026-12-02; the ACL isn't measured (D149) |
 | 6. `bud secrets run` | JGA-417 | Built |
 | 7. Session rules | JGA-418 | Built |
 | 8. Docs and decisions | JGA-419 | Built |
 | 9. Roll out on archie | JGA-420 | After the PR merges |
-| 10. Roll out on the Mac | JGA-421 | After Task 5 and the PR |
+| 10. Roll out on the Mac | JGA-421 | Done 2026-12-02 |
 
 Not planned: scoping the tool secrets (GitHub, Exa) out of OpenCode's launch environment into per-command calls, `op run --environment` support, a separate-user broker.
 
@@ -71,5 +71,5 @@ The Mac's other checks, run in the same session: `bud secrets run --secret GITHU
 
 ## 5. Open measurements (Task 5)
 
-1. Whether `bud doctor` goes green on the Mac with the 1Password app closed.
+1. Whether `bud doctor` goes green on the Mac with the 1Password app closed. Yes (2026-12-02): `bud doctor --net` named the Keychain and showed exactly one vault, with no warnings, and `bud agent` then started cold with no sign-in reported.
 2. Whether adding `-T <bud path>` to the Keychain item makes another process's `security find-generic-password -w` prompt, and whether `bud update` replacing the binary re-prompts. Not measured: Jason skipped it (2026-12-02), and D149 records why it isn't needed.

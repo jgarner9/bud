@@ -46,9 +46,9 @@ Lemonade lists a GGUF found in `extra_models_dir` under its file name (`Qwen3.6-
 ## Setting it up
 
 1. Install `lemonade-server` from Arch's `extra` repository (`sudo pacman -S lemonade-server`; not `-Sy`).
-2. Copy the three example files into `~/.config/lemonade/`, fill in the tailnet address and the llama.cpp path, and put the API key in `lemond.conf` from the 1Password item (`op://vault/Bud Lemonade/api_key`, mode 0600).
+2. Copy the three example files into `~/.config/lemonade/`, fill in the tailnet address and the llama.cpp path, and put the API key in `lemond.conf` from the 1Password item (`op://vault/Bud Lemonade/password`, mode 0600).
 3. Stop `llama-qwen.service` (the card can't hold both), then `systemctl --user enable --now lemond`, and check `GET /v1/models` with the key.
-4. In the private overlay's registry, point the `qwen` provider at `http://<box>:13305/v1`, give it `"key": "op://<vault>/Bud Lemonade/api_key"` and set the model's `name`. Add `BUD_QWEN_API_KEY=op://...` to the router's env file, then `bud sync` and restart `bud-router`.
+4. In the private overlay's registry, point the `qwen` provider at `http://<box>:13305/v1`, give it `"key": "op://vault/Bud Lemonade/password"` and set the model's `name`. Add `BUD_QWEN_API_KEY=op://vault/Bud Lemonade/password` to the router's env file, then `bud sync` and restart `bud-router`.
 5. Disable `llama-qwen.service` once the router answers a P0 request through Lemonade.
 
 Rollback is the reverse: stop and disable `lemond`, start `llama-qwen`, and revert the overlay's registry.

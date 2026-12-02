@@ -1,0 +1,13 @@
+{
+  "host": "<the Qwen box's tailnet address>",
+  "port": 13305,
+  "broadcast": false,
+  "max_loaded_models": 1,
+  "extra_models_dir": "~/llama/models",
+  "cloud_providers": [],
+  "telemetry": { "enabled": false },
+  "llamacpp": {
+    "backend": "vulkan",
+    "vulkan_bin": "~/llama/<build>/<unpacked dir>"
+  }
+}

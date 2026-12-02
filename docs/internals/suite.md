@@ -59,7 +59,7 @@ The OpenCode server gap above is closed by the `bud-unattended-deny` plugin (Sui
 | --- | --- | --- |
 | Runtime and provider contracts | Verify pinned Hermes and OpenCode sessions, tools, streaming, auth and provider limits with synthetic inputs. | JGA-291 |
 | Action approvals | Prove that final dispatch binds the authenticated decision to the session, action, target and final arguments and rejects expired or reused decisions. Keep the existing Signal flow while validating other surfaces. | JGA-348, JGA-349 |
-| Local models | Prototype Lemonade as the local API/model-management layer with llama.cpp retained as the inference engine. Verify the current model aliases and endpoint behavior on target hardware before switching registry routes; measure Qwen and FIM candidates before choosing hardware settings or a completion model. | JGA-345, JGA-352 |
+| Local models | Lemonade is the local API/model-management layer on the Qwen box, behind the router, with llama.cpp retained as the inference engine (Suite D154, `server/lemonade/`). Prototype measured 2026-12-01: same arguments, about 5% slower generation, same VRAM. Still to do: the registry cutover and measuring a FIM model before choosing a completion model. | JGA-345, JGA-352 |
 | Content activation | Verify which changes reload live and which need a controlled restart. | JGA-297 |
 | Memory packaging and recall | Verify runtime and extension pins, restart and isolated recovery on the home server. Measure recall through local embeddings and runtime integration against the 300 ms p95 target. | JGA-294, JGA-310, JGA-313, JGA-368 |
 | Mail and autocomplete | Verify recoverable mail cleanup and the provider terms for cloud completion before enabling those paths. | JGA-315, JGA-352 |

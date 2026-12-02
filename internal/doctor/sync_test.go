@@ -17,6 +17,7 @@ import (
 
 	"jgarner.dev/bud/internal/config"
 	"jgarner.dev/bud/internal/content"
+	"jgarner.dev/bud/internal/herdr"
 	"jgarner.dev/bud/internal/paths"
 	"jgarner.dev/bud/internal/profile"
 	"jgarner.dev/bud/internal/registry"
@@ -492,5 +493,27 @@ func TestReviewChannelWarnsOnlyOnAServerDeviceAndNeverFails(t *testing.T) {
 	p2, _ := paths.Resolve()
 	if r := checkReviewChannel(p2); r.Status != Warn || !strings.Contains(r.Detail, "XDG_RUNTIME_DIR") {
 		t.Errorf("no runtime dir: %+v", r)
+	}
+}
+
+func TestHerdrCheckWarnsAndNeverFails(t *testing.T) {
+	old := herdrCheck
+	t.Cleanup(func() { herdrCheck = old })
+
+	herdrCheck = func(wantApp bool) herdr.Status {
+		return herdr.Status{CoreBin: "/bin/hc", CoreVersion: "0.1.22", AppBin: map[bool]string{true: "/bin/herdr-app"}[wantApp]}
+	}
+	if r := checkHerdr(true); r.Status != OK || r.Detail != "herdr-core 0.1.22, app at /bin/herdr-app" {
+		t.Errorf("ready with the app: %+v", r)
+	}
+	if r := checkHerdr(false); r.Status != OK || r.Detail != "herdr-core 0.1.22" {
+		t.Errorf("ready without the app: %+v", r)
+	}
+
+	herdrCheck = func(bool) herdr.Status {
+		return herdr.Status{Problems: []herdr.Problem{{What: "herdr-core (hc) isn't installed", Fix: herdr.CoreInstall, Hard: true}}}
+	}
+	if r := checkHerdr(false); r.Status != Warn || r.Fix != herdr.CoreInstall || !strings.Contains(r.Detail, "isn't installed") {
+		t.Errorf("missing: want a warning with Herdr's install command, got %+v", r)
 	}
 }

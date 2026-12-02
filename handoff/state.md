@@ -16,6 +16,8 @@ The design docs and notes were copied out of the Claude project's shared folder 
 
 ## Main
 
+Working tree, 2026-12-02: the `app` profile component is now `herdr` (Suite D156): `bud install --device` and `bud doctor` check for herdr-core (and the Herdr app where the IDE runs) and never install it. Herdr is not an approval channel (D157), and Bud sends no status reports of its own (D158). The hardware checks are in `docs/internals/herdr.md`.
+
 Working tree, 2026-11-26: `internal/mail`'s IMAP client is now the go-imap library behind a thin adapter (JGA-399, Suite D138, PR in review). `wire.go`, `utf7.go` and the hand-written transcripts are gone, and the package's tests run against go-imap's own in-process server. It is bud's second third-party Go module, after tidwall/jsonc. Nothing about the mail tools' behaviour changes; the one check it can't make is the first live run against iCloud.
 
 Working tree: `bud update --from-main` builds the tip of main from source and installs it, so a device needn't wait for the nightly or a release. It's explicit opt-in and unsigned, and says so; content stays on its own channel (`bud sync`). The signed update path is unchanged. Not yet run on the home server: after merge, update bud there with it once and check `bud version`.
@@ -129,7 +131,7 @@ None of the 2026-11-22 builds are rolled out there yet. **Jason hasn't done revi
 | JGA-291 | Backlog | Verify Hermes, OpenCode and provider contracts | |
 | JGA-393 | Backlog | Whether laptop OpenCode goes through the router (D70) | Jason, later (chose 2026-11-24) |
 | JGA-322 | Backlog | Back up Suite state and prove recovery | The home server |
-| JGA-292, JGA-354 | Backlog | Herdr desktop and mobile | Herdr |
+| JGA-292, JGA-354 | Backlog | Herdr desktop and mobile | The `herdr` component and its doctor check are built (Suite D156 to D158, `docs/internals/herdr.md`); the rest is hardware proof on the Mac, the home server and the phone, which is revisit item 39 |
 | JGA-375 | Backlog | Custom TUI for phone use | Design session with Jason first; end of 2.0 |
 | JGA-353 | Backlog | LSP CLI tools for symbol lookup | Exploration |
 | JGA-330 | Backlog | Validate daily workflows and release Bud 2.0 | Last |

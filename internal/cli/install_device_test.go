@@ -167,7 +167,7 @@ func TestAFailedComponentDoesntStopTheRest(t *testing.T) {
 }
 
 func TestComponentsNotBuiltSayWhichPhase(t *testing.T) {
-	for c, phase := range map[string]string{"server": "phase 2", "qwen": "phase 3", "app": "phase 7"} {
+	for c, phase := range map[string]string{"server": "phase 2", "qwen": "phase 3"} {
 		err := installComponents[c](&Globals{}, true)
 		if err == nil || !strings.Contains(err.Error(), "not built yet") || !strings.Contains(err.Error(), phase) {
 			t.Errorf("%s: want not built yet and %s, got %v", c, phase, err)
@@ -245,5 +245,47 @@ func TestInstallDeviceOpenCodeHarness(t *testing.T) {
 				t.Fatalf("npm installed %v, want %v", packages, want)
 			}
 		})
+	}
+}
+
+func TestInstallDeviceHerdrChecksAndNeverInstalls(t *testing.T) {
+	overlay, _ := deviceHome(t)
+	if err := os.MkdirAll(overlay, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, components := range map[string]string{"server-box": `["herdr"]`, "laptop": `["ide", "herdr"]`} {
+		prof := `{"name":"` + name + `","components":` + components + `,"channel":"stable"}`
+		if err := os.WriteFile(filepath.Join(overlay, name+".json"), []byte(prof), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	real := installComponents["herdr"]
+	recordComponents(t)
+	installComponents["herdr"] = real
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	write := func(name, version string) {
+		script := "#!/bin/sh\nprintf '%s\\n' '" + version + "'\n"
+		if err := os.WriteFile(filepath.Join(bin, name), []byte(script), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	err := install(&Globals{}, nil, true, "server-box")
+	if err == nil || !strings.Contains(err.Error(), "herdr-core (hc) isn't installed") || !strings.Contains(err.Error(), "releases.herdr.dev/core/install.sh") {
+		t.Fatalf("missing core: want Herdr's install command named, got %v", err)
+	}
+
+	write("hc", "hc 0.1.22")
+	if err := install(&Globals{}, nil, true, "server-box"); err != nil {
+		t.Fatalf("a server needs only the core: %v", err)
+	}
+	err = install(&Globals{}, nil, true, "laptop")
+	if err == nil || !strings.Contains(err.Error(), "herdr-app") {
+		t.Fatalf("a device that runs the IDE also needs the app, got %v", err)
+	}
+	write("herdr-app", "herdr 0.9.0")
+	if err := install(&Globals{}, nil, true, "laptop"); err != nil {
+		t.Fatalf("core and app present: %v", err)
 	}
 }

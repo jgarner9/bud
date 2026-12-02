@@ -24,7 +24,7 @@ import (
 var Components = []string{
 	"ide",     // the Neovim IDE (ide/)
 	"harness", // OpenCode, the local coding harness (Suite D15)
-	"app",     // the planned Herdr workspace integration
+	"herdr",   // Herdr: herdr-core everywhere, the app where the IDE runs; bud checks and never installs it (Suite D156)
 	"server",  // the home-server units: Hermes, planning OpenCode, router, curator, KB site (Suite D48, D49)
 	"qwen",    // llama.cpp and the pinned local models (Suite D25)
 }
@@ -120,7 +120,9 @@ func (p *Profile) Validate() error {
 	}
 	seen := map[string]bool{}
 	for _, c := range p.Components {
-		if !slices.Contains(Components, c) {
+		if c == "app" {
+			add("components: \"app\" was renamed \"herdr\" (Suite D156); use \"herdr\" instead")
+		} else if !slices.Contains(Components, c) {
 			add("components: %q isn't one of %s", c, strings.Join(Components, ", "))
 		}
 		if seen[c] {

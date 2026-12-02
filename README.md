@@ -78,7 +78,7 @@ See [all commands](docs/commands.md) and [how sync works](docs/internals/sync.md
 | [`content/`](content/) | Shared instructions, skills, agents, commands and model configuration |
 | [`profiles/`](profiles/) | Example device profiles |
 | [`server/`](server/) | Home-server service units and setup |
-| [`app/`](app/) | Plans for Herdr desktop and mobile integration |
+| [`app/`](app/) | A pointer to the Herdr integration notes: Bud checks Herdr and doesn't ship it |
 | [`docs/`](docs/) | User guides and internals |
 | [`scripts/`](scripts/) | Build, release and test scripts |
 

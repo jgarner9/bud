@@ -12,6 +12,7 @@ import (
 	backend "jgarner.dev/bud/internal/agent"
 	"jgarner.dev/bud/internal/config"
 	"jgarner.dev/bud/internal/doctor"
+	"jgarner.dev/bud/internal/herdr"
 	"jgarner.dev/bud/internal/installer"
 	"jgarner.dev/bud/internal/lang"
 	"jgarner.dev/bud/internal/nvim"
@@ -54,7 +55,7 @@ var (
 var installComponents = map[string]func(g *Globals, yes bool) error{
 	"ide":     installIDE,
 	"harness": installHarness,
-	"app":     notBuilt("the desktop app", 7),
+	"herdr":   installHerdr,
 	"server":  notBuilt("the home-server units", 2),
 	"qwen":    notBuilt("the Qwen box", 3),
 }
@@ -85,6 +86,45 @@ func installHarness(_ *Globals, yes bool) error {
 		return fmt.Errorf("%s; %s", problem.What, problem.Fix)
 	}
 	fmt.Printf("OpenCode %s is ready.\n", status.Version)
+	return nil
+}
+
+// installHerdr checks that Herdr is installed and never installs it (Suite
+// D156): Herdr has its own installer and updater, so a missing part is an
+// error that names Herdr's install command for the user to run. The app is
+// looked for only on a device that also runs the IDE, where the window opens
+func installHerdr(_ *Globals, _ bool) error {
+	p, err := paths.Resolve()
+	if err != nil {
+		return err
+	}
+	f, err := config.Load(p.MachineConfig())
+	if err != nil {
+		return err
+	}
+	s, err := f.Settings()
+	if err != nil {
+		return err
+	}
+	wantApp := false
+	if s.Device != "" {
+		if prof, _, err := profile.Find(s.Device, profileDirs(p)...); err == nil {
+			wantApp = prof.Has("ide")
+		}
+	}
+	st := herdr.Check(wantApp)
+	var hard []string
+	for _, problem := range st.Problems {
+		if problem.Hard {
+			hard = append(hard, problem.What+"; run: "+problem.Fix)
+		} else {
+			fmt.Printf("warning: %s; %s\n", problem.What, problem.Fix)
+		}
+	}
+	if len(hard) != 0 {
+		return errors.New(strings.Join(hard, "; and "))
+	}
+	fmt.Printf("Herdr is ready: herdr-core %s.\n", st.CoreVersion)
 	return nil
 }
 

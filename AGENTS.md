@@ -13,7 +13,7 @@ This repo is growing into the Bud Suite monorepo (Suite D22, D56): one Go module
 | `content/` | What syncs to every device running OpenCode: `AGENTS.md`, skills, agents, commands, plugins and `env/` (the model registry and config fragments) |
 | `profiles/` | Example device profiles only; real ones live in the private overlay |
 | `server/` | Home-server service units for the MCP gateway, calendar, ops and Signal, plus Hermes setup and its Bud plugin |
-| `app/` | Notes for Bud's planned Herdr desktop and mobile integration |
+| `app/` | A pointer to the Herdr integration notes (Bud checks Herdr and doesn't ship it) |
 | `docs/`, `scripts/` | User and internals docs (also the docs site), and build and test scripts |
 
 Nothing personal goes in this public repo: no hostnames, tailnet names, home paths, real `op://` paths or personal skills. Those live in the private overlay (Suite D21, D59).

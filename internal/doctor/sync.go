@@ -16,6 +16,7 @@ import (
 	"jgarner.dev/bud/internal/approval"
 	"jgarner.dev/bud/internal/config"
 	"jgarner.dev/bud/internal/content"
+	"jgarner.dev/bud/internal/herdr"
 	"jgarner.dev/bud/internal/overlay"
 	"jgarner.dev/bud/internal/paths"
 	"jgarner.dev/bud/internal/profile"
@@ -66,6 +67,9 @@ func checkSync(p *paths.Paths, cfg config.Settings, opts Options) []Result {
 	}
 	if !opts.Quick && prof != nil && slices.Contains(prof.Components, "harness") {
 		results = append(results, checkOpenCodeHarness())
+	}
+	if !opts.Quick && prof != nil && prof.Has("herdr") {
+		results = append(results, checkHerdr(prof.Has("ide")))
 	}
 	led, ledResult := checkLedger(p)
 	results = append(results, ledResult)
@@ -134,6 +138,33 @@ func checkOpenCodeHarness() Result {
 		return Result{Name: "OpenCode harness", Status: Warn, Detail: problem.What, Fix: problem.Fix}
 	}
 	return Result{Name: "OpenCode harness", Detail: status.Version}
+}
+
+// herdrCheck is swappable in tests
+var herdrCheck = herdr.Check
+
+// checkHerdr looks for herdr-core, and the Herdr app on a device that runs the
+// IDE (Suite D156). Herdr updates itself, so an older core is only a warning
+// and bud never fixes anything: the Fix is Herdr's own command
+func checkHerdr(wantApp bool) Result {
+	r := Result{Name: "Herdr"}
+	st := herdrCheck(wantApp)
+	if len(st.Problems) == 0 {
+		r.Detail = "herdr-core " + st.CoreVersion
+		if st.AppBin != "" {
+			r.Detail += ", app at " + st.AppBin
+		}
+		return r
+	}
+	r.Status = Warn
+	var what, fix []string
+	for _, p := range st.Problems {
+		what = append(what, p.What)
+		fix = append(fix, p.Fix)
+	}
+	r.Detail = strings.Join(what, "; ")
+	r.Fix = strings.Join(fix, "; ")
+	return r
 }
 
 // checkDevice finds and validates the device's profile, the overlay's first

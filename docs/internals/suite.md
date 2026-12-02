@@ -16,7 +16,7 @@ Bud owns the Neovim configuration, server bootstrap, device profiles, signed upd
 
 - **Memory writes.** Suite D48 stages routine captures with provenance for review. Retrieval serves approved records within the client's privacy scope. Curated Markdown stays in a separate private Git repository. The local memory service owns SQLite, FTS5, sqlite-vec and migrations behind a Unix-socket API. The Go CLI remains standard-library-only.
 - **Recovery.** Suite D60 prevents a normal channel update from replaying older signed content. `bud sync --rollback` is explicit local recovery to a compatible saved version. The binary updater has a separate recovery path that restores the previously installed binary if sync or quick health checks fail after an update. [Content verification](content.md) · [Sync recovery](sync.md) · [Binary updater](updater.md)
-- **Client ownership.** Bud manages installed versions, configuration and local update policy. Phase 7 targets Herdr desktop and mobile. The workspace integration must establish how Herdr's updater and Bud's update and rollback policy work together.
+- **Client ownership.** Bud manages installed versions, configuration and local update policy. Herdr owns its own installer, updater and layouts; Bud only checks that it is installed and recent enough (Suite D156, [Herdr](herdr.md)). Herdr is not an approval channel (D157).
 
 ## Final-dispatch approval contract
 
@@ -63,5 +63,5 @@ The OpenCode server gap above is closed by the `bud-unattended-deny` plugin (Sui
 | Content activation | Verify which changes reload live and which need a controlled restart. | JGA-297 |
 | Memory packaging and recall | Verify runtime and extension pins, restart and isolated recovery on the home server. Measure recall through local embeddings and runtime integration against the 300 ms p95 target. | JGA-294, JGA-310, JGA-313, JGA-368 |
 | Mail and autocomplete | Verify recoverable mail cleanup and the provider terms for cloud completion before enabling those paths. | JGA-315, JGA-352 |
-| Desktop workspace | Prototype the Herdr dashboard with Bud Neovim and local coding panes. Verify update ownership, rollback and session reconnect. | JGA-292 |
-| Mobile workspace | Check SSH authentication, app backgrounding, terminal persistence, session recovery, Hermes and Signal context, notifications and approval expiry on the pinned versions. | JGA-354 |
+| Desktop workspace | The checks in [Herdr](herdr.md#to-prove-on-real-hardware): Bud Neovim and OpenCode panes, status reports, quit-and-update and reconnect. | JGA-292 |
+| Mobile workspace | The phone checks in [Herdr](herdr.md#to-prove-on-real-hardware): SSH sign-in, app backgrounding, terminal persistence, Hermes status at the pin. Signal stays the approval channel (D157). | JGA-354 |

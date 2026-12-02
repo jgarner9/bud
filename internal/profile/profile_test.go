@@ -77,7 +77,8 @@ func TestEachProblemSaysWhatToFix(t *testing.T) {
 	}{
 		{"bad name", Profile{Name: "My Laptop", Components: []string{"ide"}, Channel: "edge"}, `name: "My Laptop" must be lowercase`},
 		{"no components", Profile{Name: "a", Channel: "edge"}, `components: empty`},
-		{"unknown component", Profile{Name: "a", Components: []string{"toaster"}, Channel: "edge"}, `components: "toaster" isn't one of ide, harness, app, server, qwen`},
+		{"unknown component", Profile{Name: "a", Components: []string{"toaster"}, Channel: "edge"}, `components: "toaster" isn't one of ide, harness, herdr, server, qwen`},
+		{"the old app name", Profile{Name: "a", Components: []string{"app"}, Channel: "edge"}, `components: "app" was renamed "herdr"`},
 		{"repeat", Profile{Name: "a", Components: []string{"ide", "ide"}, Channel: "edge"}, `components: "ide" is listed twice`},
 		{"bad channel", Profile{Name: "a", Components: []string{"ide"}, Channel: "nightly"}, `channel: "nightly" isn't one of stable, edge`},
 		{"bad glob", Profile{Name: "a", Components: []string{"ide"}, Channel: "edge", Content: Content{Skills: []string{"[a"}}}, `content.skills: "[a" isn't a glob`},

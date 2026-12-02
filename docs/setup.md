@@ -56,6 +56,23 @@ bud ai status    # installed? which version? what to fix?
 
 OpenCode keeps its own logins and model keys; bud stores none.
 
+### Claude Agent (optional)
+
+OpenCode can run your Claude plan as one more model, through its built-in Claude Agent provider (OpenCode 2.2.3 and later, so the pinned version has it). Bud adds nothing to `opencode.jsonc` for it and stores no key: it's a login you make once on each machine.
+
+```sh
+claude --version        # Claude Code 2.1.248 or later, on this machine
+claude auth login       # sign in with your Claude plan
+opencode                # then, in the TUI: /connect, choose Claude Agent, then /models
+```
+
+The model list comes from Claude Code, and effort levels are variants such as `claude-agent/opus#high`. `bud sync` rewrites `opencode.jsonc` and leaves the login alone. Things to know:
+
+- It's for internal and public work only. The traffic goes from Claude Code straight to Anthropic, not through the router, so Bud's privacy rules, spend views and allowance don't see it, and Bud can't stop you switching a private session to it. Keep private work on the private agent's local model.
+- Use a subscription login. A key or token under the provider's `settings` would be a secret and spending, which needs its own decision (Suite D159).
+- OpenCode runs the tools and its own permission rules, and Claude Code's own settings, `CLAUDE.md`, hooks and MCP servers aren't loaded.
+- It works only where Claude Code is installed beside OpenCode.
+
 ## 4. Check it
 
 ```sh

@@ -16,6 +16,8 @@ The design docs and notes were copied out of the Claude project's shared folder 
 
 ## Main
 
+Working tree, 2026-12-02: OpenCode's Claude Agent provider is allowed by hand for P1 and P2 work (Suite D159, `docs/setup.md`). Bud renders nothing for it and stores no key; it's `claude auth login` and `/connect` on each machine. It bypasses the router, so P0 can't be enforced against it.
+
 Working tree, 2026-12-02: the `app` profile component is now `herdr` (Suite D156): `bud install --device` and `bud doctor` check for herdr-core (and the Herdr app where the IDE runs) and never install it. Herdr is not an approval channel (D157), and Bud sends no status reports of its own (D158). The hardware checks are in `docs/internals/herdr.md`.
 
 Working tree, 2026-11-26: `internal/mail`'s IMAP client is now the go-imap library behind a thin adapter (JGA-399, Suite D138, PR in review). `wire.go`, `utf7.go` and the hand-written transcripts are gone, and the package's tests run against go-imap's own in-process server. It is bud's second third-party Go module, after tidwall/jsonc. Nothing about the mail tools' behaviour changes; the one check it can't make is the first live run against iCloud.

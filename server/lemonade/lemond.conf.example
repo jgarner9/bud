@@ -1,0 +1,4 @@
+# Read by the lemond user unit (EnvironmentFile). Mode 0600, never committed.
+# The value is the 1Password item "Bud Lemonade", field password:
+# op read "op://vault/Bud Lemonade/password"
+LEMONADE_API_KEY=

@@ -48,7 +48,7 @@ Bud sends no OSC 7501 of its own.
 
 ## To prove on real hardware
 
-None of this can run in the cloud session that wrote this note. Each line is a check with a pass condition; the step list for Jason is item 38 in `revisit.md`.
+None of this can run in the cloud session that wrote this note. Each line is a check with a pass condition; the step list for Jason is item 39 in `revisit.md`.
 
 | Check | Where | Passes when |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ None of this can run in the cloud session that wrote this note. Each line is a c
 | Quit and update | Mac | quitting the app or updating it leaves the Neovim and OpenCode terminals running and reattachable |
 | Bud update | Mac | `bud update` while Neovim is open in a pane doesn't disturb it |
 | herdr-core on the home server | home server | `hc` starts as a user service and survives an SSH logout (lingering on) |
-| Phone sign-in | phone | the open question in item 38 is settled, then the phone lists the home server's terminals |
+| Phone sign-in | phone | the open question in item 39 is settled, then the phone lists the home server's terminals |
 | Phone terminals | phone | a kept terminal running the planning OpenCode and one running `hermes` open, take typing and a compose paste, and keep their state after backgrounding the app |
 | Hermes state | phone | known to show no state at the pin; recorded, not failed |
 

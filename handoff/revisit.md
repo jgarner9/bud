@@ -191,7 +191,7 @@ The timer's tmux session had no `OPENCODE_GO_API_KEY`, so a resumed session fail
 
 ### Herdr (JGA-292, JGA-354, Suite D156 to D158)
 
-38. **Two choices, then the hardware checks.** Design and the full check table: `docs/internals/herdr.md`. D156 to D158 were taken on recommendation (Bud checks Herdr and doesn't install it; Herdr isn't an approval channel; no Bud status emitter), so say so if you want any reversed.
+39. **Two choices, then the hardware checks.** Design and the full check table: `docs/internals/herdr.md`. D156 to D158 were taken on recommendation (Bud checks Herdr and doesn't install it; Herdr isn't an approval channel; no Bud status emitter), so say so if you want any reversed.
 
     *Choice 1, the phone's login on the home server (needed before the phone checks).* herdr-core is per account, so the phone only sees Hermes's terminals if it signs in as your own account. (a) **Your own account through Tailscale SSH, restricted by ACL to the phone, with re-authentication on connect: recommended.** The cost is that a phone that is stolen and unlocked is a shell on the server that holds your vault token; the re-authentication and the ACL are what shrink that. (b) A separate limited account: much safer, but it can't see Hermes's terminals, so the phone would only reach the planning OpenCode. (c) Hold the phone until the Mac checks pass.
 

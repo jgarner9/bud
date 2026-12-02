@@ -131,7 +131,7 @@ None of the 2026-11-22 builds are rolled out there yet. **Jason hasn't done revi
 | JGA-291 | Backlog | Verify Hermes, OpenCode and provider contracts | |
 | JGA-393 | Backlog | Whether laptop OpenCode goes through the router (D70) | Jason, later (chose 2026-11-24) |
 | JGA-322 | Backlog | Back up Suite state and prove recovery | The home server |
-| JGA-292, JGA-354 | Backlog | Herdr desktop and mobile | The `herdr` component and its doctor check are built (Suite D156 to D158, `docs/internals/herdr.md`); the rest is hardware proof on the Mac, the home server and the phone, which is revisit item 38 |
+| JGA-292, JGA-354 | Backlog | Herdr desktop and mobile | The `herdr` component and its doctor check are built (Suite D156 to D158, `docs/internals/herdr.md`); the rest is hardware proof on the Mac, the home server and the phone, which is revisit item 39 |
 | JGA-375 | Backlog | Custom TUI for phone use | Design session with Jason first; end of 2.0 |
 | JGA-353 | Backlog | LSP CLI tools for symbol lookup | Exploration |
 | JGA-330 | Backlog | Validate daily workflows and release Bud 2.0 | Last |
